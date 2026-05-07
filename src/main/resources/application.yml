@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: pos-api
+  datasource:
+    url: jdbc:h2:mem:posdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+pos:
+  product-api:
+    base-url: http://localhost:8081
+    timeout-seconds: 3
+  customer-api:
+    base-url: http://localhost:8082
+    timeout-seconds: 3
+  sale:
+    freeze-timeout-minutes: 120
+    freeze-check-interval-ms: 60000

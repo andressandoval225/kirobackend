@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+
+# WireMock configuration for integration tests
+wiremock:
+  server:
+    port: 8089
+
+pos:
+  product-api:
+    base-url: http://localhost:8089
+    timeout-seconds: 3
+  customer-api:
+    base-url: http://localhost:8090
+    timeout-seconds: 3
+  sale:
+    freeze-timeout-minutes: 1
+    freeze-check-interval-ms: 1000
